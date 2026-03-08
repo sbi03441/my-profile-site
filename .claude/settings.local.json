@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(where:*)",
+      "Bash(python:*)",
+      "Bash(pwsh:*)",
+      "Bash(/c/WINDOWS/System32/WindowsPowerShell/v1.0/powershell.exe:*)",
+      "Bash(ls:*)"
+    ]
+  }
+}

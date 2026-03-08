@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>진 - 개발자 포트폴리오</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #111827;
+            color: #f9fafb;
+            scroll-behavior: smooth;
+        }
+
+        /* Orange accent color system */
+        .text-accent {
+            color: #f97316;
+        }
+
+        .bg-accent {
+            background-color: #f97316;
+        }
+
+        .border-accent {
+            border-color: #f97316;
+        }
+
+        .hover\:text-accent:hover {
+            color: #f97316;
+        }
+
+        /* Navigation */
+        nav {
+            transition: all 0.3s ease;
+            background-color: #ffffff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        nav a {
+            position: relative;
+            color: #1f2937;
+            transition: color 0.3s ease;
+        }
+
+        nav a.active {
+            color: #f97316;
+            font-weight: 600;
+        }
+
+        nav a:not(.active)::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #f97316;
+            transition: width 0.3s ease;
+        }
+
+        nav a:not(.active):hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #f97316;
+        }
+
+        /* Logo styling */
+        .logo {
+            color: #111827;
+            font-size: 1.875rem;
+            font-weight: 700;
+        }
+
+        /* Hamburger menu */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: #1f2937;
+            margin: 5px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Mobile menu */
+        #mobile-menu {
+            background-color: #ffffff;
+        }
+
+        .mobile-link {
+            color: #1f2937;
+        }
+
+        .mobile-link:hover {
+            color: #f97316;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        /* Hero section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #111827;
+            padding-top: 5rem;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Orange accent line */
+        .accent-line {
+            width: 3rem;
+            height: 0.25rem;
+            background-color: #f97316;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Profile circle */
+        .profile-circle {
+            width: 300px;
+            height: 300px;
+            border: 4px solid #f97316;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(249, 115, 22, 0.05));
+            margin: 0 auto;
+        }
+
+        .profile-circle i {
+            font-size: 8rem;
+            color: #f97316;
+        }
+
+        @media (max-width: 768px) {
+            .profile-circle {
+                width: 200px;
+                height: 200px;
+            }
+
+            .profile-circle i {
+                font-size: 5rem;
+            }
+        }
+
+        /* Button styles */
+        .btn-primary {
+            background-color: #f97316;
+            color: #ffffff;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #ea580c;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(249, 115, 22, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #f9fafb;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #f9fafb;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: #f97316;
+            border-color: #f97316;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Tech Stack Bar */
+        .tech-bar {
+            background-color: #1f2937;
+            padding: 2rem 1rem;
+        }
+
+        .tech-bar-content {
+            max-width: 100%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .tech-item {
+            color: #9ca3af;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .tech-bar-content {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Section styling */
+        section {
+            padding: 5rem 1rem;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+        }
+
+        .section-label {
+            color: #9ca3af;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+
+        /* About section - Timeline */
+        .timeline-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 1rem;
+            height: 1rem;
+            background-color: #f97316;
+            border-radius: 50%;
+            border: 2px solid #111827;
+        }
+
+        .timeline-item-title {
+            font-weight: 600;
+            font-size: 1.125rem;
+            color: #f9fafb;
+        }
+
+        .timeline-item-desc {
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #f97316;
+        }
+
+        .stat-label {
+            color: #9ca3af;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        /* Projects section - alternating layout */
+        .project-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 4rem;
+            padding: 2rem 0;
+        }
+
+        .project-item.reverse {
+            direction: rtl;
+        }
+
+        .project-item.reverse > * {
+            direction: ltr;
+        }
+
+        .project-content h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f9fafb;
+            margin-bottom: 1rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-tag {
+            background-color: rgba(249, 115, 22, 0.1);
+            color: #f97316;
+            padding: 0.375rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            border: 1px solid rgba(249, 115, 22, 0.3);
+        }
+
+        .project-desc {
+            color: #9ca3af;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.15), rgba(249, 115, 22, 0.05));
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .project-image i {
+            font-size: 5rem;
+            color: #f97316;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .project-item {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .project-item.reverse {
+                direction: ltr;
+            }
+
+            .project-content h3 {
+                font-size: 1.5rem;
+            }
+
+            .project-image {
+                height: 250px;
+            }
+
+            .project-image i {
+                font-size: 4rem;
+            }
+        }
+
+        /* Contact section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            background-color: #1f2937;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #f9fafb;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: #6b7280;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #f97316;
+            background-color: #253344;
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                order: 2;
+            }
+
+            .contact-text {
+                order: 1;
+            }
+        }
+
+        /* Fade in animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Section backgrounds */
+        .section-dark {
+            background-color: #111827;
+        }
+
+        .section-darker {
+            background-color: #0f172a;
+        }
+
+        .section-light {
+            background-color: #1f2937;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #111827;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 100%;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-name {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #f9fafb;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-tagline {
+            color: #9ca3af;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .footer-social-link {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-social-link:hover {
+            color: #f97316;
+        }
+
+        .footer-copyright {
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-top: 1.5rem;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="logo cursor-pointer" onclick="scrollToSection('hero')">
+                    진
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex gap-8">
+                    <a href="#about" class="nav-link active" data-section="about">About</a>
+                    <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+                    <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+                    <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+                </div>
+
+                <!-- GitHub Link (Desktop) -->
+                <a href="https://github.com/sbi03441" target="_blank" class="hidden md:flex items-center gap-2 text-gray-700 hover:text-orange-500 transition">
+                    <i class="fab fa-github text-xl"></i>
+                </a>
+
+                <!-- Hamburger Menu -->
+                <div class="hamburger md:hidden" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden" id="mobile-menu">
+            <div class="px-4 py-3 space-y-3 bg-white">
+                <a href="#about" class="block mobile-link py-2" data-section="about">About</a>
+                <a href="#skills" class="block mobile-link py-2" data-section="skills">Skills</a>
+                <a href="#projects" class="block mobile-link py-2" data-section="projects">Projects</a>
+                <a href="#contact" class="block mobile-link py-2" data-section="contact">Contact</a>
+                <a href="https://github.com/sbi03441" target="_blank" class="block mobile-link py-2">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="max-w-7xl mx-auto w-full px-4">
+            <div class="hero-content">
+                <!-- Left side: Text content -->
+                <div class="fade-in">
+                    <p class="text-accent font-semibold mb-4">Hello.</p>
+                    <div class="accent-line"></div>
+                    <h2 class="text-3xl font-bold text-white mb-2">저는 진입니다</h2>
+                    <h1 class="text-5xl md:text-6xl font-bold text-white mb-8">풀스택 개발자</h1>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        웹 기술과 혁신적인 솔루션을 통해 문제를 해결하는 개발자입니다.
+                        Java, React, 그리고 최신 웹 기술들을 활용하여 사용자 경험 중심의 애플리케이션을 만듭니다.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="https://github.com/sbi03441" target="_blank" class="btn-primary text-center">
+                            <i class="fab fa-github mr-2"></i>
+                            프로젝트 문의
+                        </a>
+                        <button onclick="scrollToSection('contact')" class="btn-secondary text-center">
+                            GitHub 방문
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right side: Profile circle -->
+                <div class="fade-in flex justify-center">
+                    <div class="profile-circle">
+                        <i class="fas fa-code"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Bar -->
+    <div class="tech-bar">
+        <div class="tech-bar-content">
+            <div class="tech-item">Java</div>
+            <div class="tech-item">Spring</div>
+            <div class="tech-item">React</div>
+            <div class="tech-item">JavaScript</div>
+            <div class="tech-item">JPA</div>
+            <div class="tech-item">Docker</div>
+            <div class="tech-item">Git</div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="section-dark">
+        <div class="max-w-7xl mx-auto">
+            <div class="section-label fade-in">About</div>
+            <h2 class="fade-in">About Me</h2>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Left: Timeline -->
+                <div class="fade-in">
+                    <div class="timeline-item">
+                        <div>
+                            <div class="timeline-item-title">웹 개발</div>
+                            <div class="timeline-item-desc">프론트엔드와 백엔드 기술</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div>
+                            <div class="timeline-item-title">앱 개발</div>
+                            <div class="timeline-item-desc">모바일 친화적인 웹앱</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div>
+                            <div class="timeline-item-title">풀스택</div>
+                            <div class="timeline-item-desc">완성도 높은 완전한 솔루션</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div>
+                            <div class="timeline-item-title">팀 협력</div>
+                            <div class="timeline-item-desc">원활한 소통과 협업</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Text + Stats -->
+                <div class="fade-in space-y-6">
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        저는 웹 개발의 모든 측면에 관심이 많은 풀스택 개발자입니다.
+                        사용자 중심의 설계와 깔끔한 코드 작성을 중요시하며,
+                        지속적인 학습을 통해 최신 기술을 습득하고 있습니다.
+                    </p>
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        Java를 활용한 백엔드 개발과 React를 통한 프론트엔드 개발 모두에 능숙하며,
+                        성능과 사용자 경험을 모두 고려한 완성도 높은 프로젝트를 만드는 것을 목표로 합니다.
+                    </p>
+
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number">5+</div>
+                            <div class="stat-label">완료 프로젝트</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">만족도</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">3+</div>
+                            <div class="stat-label">경력 (년)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-light">
+        <div class="max-w-7xl mx-auto">
+            <div class="section-label fade-in">Skills</div>
+            <h2 class="fade-in">기술 스택</h2>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Java Card -->
+                <div class="card bg-gray-900 border border-gray-700 rounded-xl p-8 fade-in hover:border-orange-500 transition">
+                    <i class="fab fa-java text-6xl text-orange-500 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-3 text-white">Java</h3>
+                    <p class="text-gray-400 mb-4">
+                        Spring Framework와 Spring Boot를 활용한
+                        견고한 백엔드 애플리케이션 개발
+                    </p>
+                    <div class="text-sm text-gray-500">
+                        Spring • Spring Boot • JPA • Hibernate • REST API
+                    </div>
+                </div>
+
+                <!-- React Card -->
+                <div class="card bg-gray-900 border border-gray-700 rounded-xl p-8 fade-in hover:border-orange-500 transition">
+                    <i class="fab fa-react text-6xl text-orange-500 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-3 text-white">React</h3>
+                    <p class="text-gray-400 mb-4">
+                        최신 React 기술을 활용한
+                        인터랙티브하고 반응형 웹 애플리케이션 개발
+                    </p>
+                    <div class="text-sm text-gray-500">
+                        React • Redux • Hooks • Axios • Tailwind CSS
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section-dark">
+        <div class="max-w-7xl mx-auto">
+            <div class="section-label fade-in">Projects</div>
+            <h2 class="fade-in">Featured Projects</h2>
+
+            <!-- Project 1: Text Left, Image Right -->
+            <div class="project-item fade-in">
+                <div class="project-content">
+                    <h3>프로젝트 1</h3>
+                    <div class="project-tags">
+                        <span class="project-tag">React</span>
+                        <span class="project-tag">Java</span>
+                        <span class="project-tag">REST API</span>
+                    </div>
+                    <p class="project-desc">
+                        사용자 친화적인 웹 애플리케이션으로,
+                        React와 Java를 활용한 완전한 풀스택 솔루션입니다.
+                        확장성과 유지보수성을 고려하여 설계되었습니다.
+                    </p>
+                    <div class="project-buttons">
+                        <a href="https://github.com/sbi03441" target="_blank" class="btn-primary">
+                            <i class="fab fa-github mr-2"></i>GitHub 보기
+                        </a>
+                    </div>
+                </div>
+                <div class="project-image">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+            </div>
+
+            <!-- Project 2: Image Left, Text Right -->
+            <div class="project-item reverse fade-in">
+                <div class="project-content">
+                    <h3>프로젝트 2</h3>
+                    <div class="project-tags">
+                        <span class="project-tag">Spring Boot</span>
+                        <span class="project-tag">PostgreSQL</span>
+                        <span class="project-tag">Docker</span>
+                    </div>
+                    <p class="project-desc">
+                        대규모 데이터를 효율적으로 처리하는 백엔드 서비스입니다.
+                        마이크로서비스 아키텍처를 기반으로 설계되었으며,
+                        Docker를 통해 쉽게 배포할 수 있습니다.
+                    </p>
+                    <div class="project-buttons">
+                        <a href="https://github.com/sbi03441" target="_blank" class="btn-primary">
+                            <i class="fab fa-github mr-2"></i>GitHub 보기
+                        </a>
+                    </div>
+                </div>
+                <div class="project-image">
+                    <i class="fas fa-database"></i>
+                </div>
+            </div>
+
+            <!-- Project 3: Text Left, Image Right -->
+            <div class="project-item fade-in">
+                <div class="project-content">
+                    <h3>프로젝트 3</h3>
+                    <div class="project-tags">
+                        <span class="project-tag">React</span>
+                        <span class="project-tag">Tailwind CSS</span>
+                        <span class="project-tag">Responsive</span>
+                    </div>
+                    <p class="project-desc">
+                        모바일 친화적인 반응형 웹사이트로,
+                        최신 웹 표준을 준수합니다.
+                        모든 기기에서 완벽한 사용자 경험을 제공합니다.
+                    </p>
+                    <div class="project-buttons">
+                        <a href="https://github.com/sbi03441" target="_blank" class="btn-primary">
+                            <i class="fab fa-github mr-2"></i>GitHub 보기
+                        </a>
+                    </div>
+                </div>
+                <div class="project-image">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-light">
+        <div class="max-w-7xl mx-auto">
+            <div class="contact-container">
+                <!-- Left: Headline -->
+                <div class="contact-text fade-in">
+                    <div class="section-label">Contact</div>
+                    <h2>프로젝트가 있으신가요?<br>같이 이야기해요!</h2>
+                    <p class="text-gray-400 mt-4 mb-8">
+                        새로운 프로젝트나 협업 기회에 언제나 열려있습니다.
+                        편하게 연락 주세요.
+                    </p>
+                    <a href="https://github.com/sbi03441" target="_blank" class="btn-primary inline-block">
+                        제출하기
+                    </a>
+                </div>
+
+                <!-- Right: Form -->
+                <form class="contact-form fade-in" onsubmit="return handleContactSubmit(event)">
+                    <input type="text" placeholder="이름" required>
+                    <input type="email" placeholder="이메일" required>
+                    <textarea placeholder="메시지"></textarea>
+                    <button type="submit" class="btn-primary">보내기</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-name">진</div>
+            <p class="footer-tagline">디자인 with <i class="fas fa-heart" style="color: #ef4444;"></i></p>
+            <div class="footer-socials">
+                <a href="mailto:jin@example.com" class="footer-social-link" title="Email">
+                    <i class="fas fa-envelope text-xl"></i>
+                </a>
+                <a href="https://github.com/sbi03441" target="_blank" class="footer-social-link" title="GitHub">
+                    <i class="fab fa-github text-xl"></i>
+                </a>
+            </div>
+            <p class="footer-copyright">© 2026 진. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Navigation scroll effect
+        const nav = document.querySelector('nav');
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            // Add background on scroll
+            if (window.scrollY > 0) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+
+            // Update active nav link based on scroll position
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-section') === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll function
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Contact form handler
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            alert('감사합니다! 메시지가 전송되었습니다.');
+            event.target.reset();
+            return false;
+        }
+    </script>
+</body>
+</html>
